@@ -1,0 +1,29 @@
+# Generative AI usage log
+
+**Module:** COM7203, Leeds Trinity University  
+**Student:** Jihed  
+**Purpose:** Dated record of generative-AI assistance for the required disclosure. This file is evidence of process. It is not a substitute for your own analysis or writing.
+
+## Rules of use
+
+- You remain responsible for the research question, method, interpretation, and submitted words.
+- Add a row on the day a tool is used. Keep the prompt export or chat reference in `evidence/` when the brief requires it.
+- Verify sources, numbers, schemas, and licences yourself. If a tool suggests a citation or a statistic, treat it as unverified until you have opened the original.
+- Do not paste tool output into the slides or the paper until you have rewritten it in your own argument and checked it.
+- The disclosure format required by the module is **TO VERIFY** against the assessment brief.
+
+## Log
+
+| ID | Date | Tool | Task | What the tool produced | What I still have to do | Evidence |
+|---|---|---|---|---|---|---|
+| AI001 | 2026-11-07 | Cursor Agent (Grok 4.7), Agent mode | Phase 0 scaffolding from the planning blueprint and the student brief | Folder layout; `.gitignore`; drafts of `README.md`, `planning/project_charter.md`, `planning/decisions_log.md`, `planning/assessment_checklist.md`, this log, and `data/data_sources.md`. Moved the existing blueprint from `planing/` to `planning/` without copying it. | Read and edit every draft. Confirm official deadlines and templates. Do not treat these files as assessed writing. No data were downloaded and no results were produced. | This chat session, 7 November 2026. Export a copy into `evidence/` if the brief asks for a transcript. PENDING STUDENT REVIEW. |
+
+## Row template
+
+```text
+| AIxxx | YYYY-MM-DD | Tool and mode | Task in one line | Files or text produced | Checks I completed, or "PENDING" | Path in evidence/ or "not exported" |
+```
+
+## Not a use of AI in this phase
+
+Phase 0 did not use a generative tool to choose a dataset, invent a schema, calculate player metrics, write slides, or draft the journal paper. Those tasks are future rows if a tool is used, and they still need your sign-off.

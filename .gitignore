@@ -1,0 +1,47 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and test artefacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+
+# Large raw and processed datasets.
+# The folders stay in git through .gitkeep; downloaded contents do not.
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+
+# Generated model and table artefacts (no analysis has been run in Phase 0)
+*.pkl
+*.pickle
+*.joblib
+*.parquet
+*.feather
+*.h5
+*.hdf5
+results/
+outputs/
