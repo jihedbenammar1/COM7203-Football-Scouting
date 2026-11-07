@@ -1,7 +1,8 @@
 # Project charter
 
-**Status:** Working charter for Phase 0. Not a completed proposal.  
-**Date:** 7 November 2026  
+**Status:** Working charter. Phase 1A metadata audit is recorded in `docs/data_audit.md`. Not a completed proposal.  
+**Date opened:** 7 November 2026  
+**Phase 1A note added:** 7 November 2026  
 **Student:** Jihed  
 **Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University  
 **Baseline:** [COM7203_Football_Project_Blueprint.md](COM7203_Football_Project_Blueprint.md)
@@ -15,6 +16,8 @@ Data-Driven Football Scouting: Identifying and Comparing Young Attacking Players
 ## Research question
 
 How can event-level football data and appropriate visualisations support the identification and comparison of young attacking players for recruitment decision support?
+
+This question is unchanged after the Phase 1A audit. The England count uses the source role `Forward`. That is an operational choice, not a new research question. Central strikers cannot be separated in these files (decision D015).
 
 ## Context
 
@@ -59,10 +62,10 @@ Neither candidate is selected. Schemas, licences, and coverage below are taken f
 
 | ID | Candidate | Role | Status |
 |---|---|---|---|
-| C1 | Wyscout public soccer match event dataset (Figshare collection; Pappalardo et al., 2019, Scientific Data) | Leading candidate for 2017/18 event, player, team, and match files | TO VERIFY |
-| C2 | StatsBomb Open Data (Hudl open-data repository) | Fallback if C1 cannot support a coherent cohort | TO VERIFY |
+| C1 | Figshare collection *Soccer match event dataset*, version 5 (Pappalardo and Massucco, 2019). Paper: Pappalardo et al. (2019), *Scientific Data*. | Pilot source. Metadata and matches retrieved. `events.zip` not yet retrieved. | Provisional, pending the events file |
+| C2 | StatsBomb Open Data (Hudl open-data repository) | Fallback if C1 events cannot support the study | TO VERIFY |
 
-Do not download either source until the Phase 0 documents have been reviewed. Do not use a Kaggle repackage when the original archive is available. The blueprint records that Week 4 guidance prefers original sources.
+Phase 1A downloaded C1 metadata from the Figshare article URLs. Do not replace those files with a Kaggle or GitHub copy. `events.zip` still needs approval before it is downloaded. The blueprint records that Week 4 guidance prefers original sources.
 
 ## Stakeholders and use
 
@@ -120,16 +123,16 @@ All of these block Phase 1 analysis. They do not block this scaffold.
 
 | # | Question | Status |
 |---|---|---|
-| 1 | Is the cohort all source-labelled forwards, or central strikers only? | TO VERIFY against position fields |
-| 2 | Is C1 (Wyscout 2017/18) acceptable, or is C2 required? | TO VERIFY by file audit and licence |
-| 3 | Can minutes played be rebuilt, including substitutions? | TO VERIFY |
-| 4 | Which calendar date defines age 18–23, and what minimum minutes is defensible? | TO VERIFY after the audit |
-| 5 | Is a five-league comparison fair, or should the pilot be one league? | TO VERIFY |
+| 1 | Is the cohort all source-labelled forwards, or central strikers only? | Forwards can be counted. Central strikers have no field. See D015. |
+| 2 | Is C1 acceptable, or is C2 required? | C1 metadata accepted for the England pilot. Events file still required before C2 is dropped. |
+| 3 | Can minutes played be rebuilt, including substitutions? | Substitution minutes exist. Exact minutes do not. See D016. |
+| 4 | Which calendar date defines age 18–23, and what minimum minutes is defensible? | 1 August 2017 is proposed only. It yields 39 England squad forwards. Not final. Minutes threshold still open. |
+| 5 | Is a five-league comparison fair, or should the pilot be one league? | Pilot is English first division, `wyId` 364. Expansion is not the next step. |
 | 6 | Which charts are justified, and is a composite score warranted? | TO VERIFY after descriptive results |
 | 7 | Does the module accept CRISP-DM as the named methodology? | TO VERIFY with the brief and lecturer |
-| 8 | What are the official weight, length, slide count, referencing, and AI-disclosure rules? | TO VERIFY on Moodle |
-| 9 | Which Python version and libraries, and is Power BI expected or optional? | TO VERIFY |
-| 10 | What attribution does the chosen licence require on figures? | TO VERIFY at download |
+| 8 | What are the official weight, length, slide count, referencing, and AI-disclosure rules? | TO VERIFY. `docs/assessment_briefs/` was empty on 7 November 2026. |
+| 9 | Which Python version and libraries, and is Power BI expected or optional? | Audit script uses the standard library. Analysis libraries still TO VERIFY. |
+| 10 | What attribution does the chosen licence require on figures? | Files are CC BY 4.0. The caption wording is still to be taken from the licence. |
 
 ## Before Phase 1
 

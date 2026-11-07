@@ -2,7 +2,7 @@
 
 **Module:** COM7203, Leeds Trinity University  
 **Updated:** 7 November 2026  
-**Status:** Phase 0. No assessed artefact has been started.
+**Status:** Phase 1A metadata audit done. Events archive not opened. No assessed slides or paper.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -44,18 +44,28 @@ Content headings below follow the blueprint's reading of the lecturer template. 
 - [ ] Citations and AI disclosure match the final text.
 - [ ] Proofread, formatting, and Moodle upload (internal target 8–10 December).
 
+## Phase 1A data audit
+
+- [x] Figshare collection version, licence, citation, and file URLs checked against the API.
+- [x] Scientific Data paper read from the Nature page and Crossref. Collection v2 in the paper versus v5 downloaded is recorded.
+- [x] Original metadata and `matches.zip` downloaded. Checksums recorded.
+- [x] `events.zip` left undownloaded at 77,323,413 bytes pending approval.
+- [x] England competition, roles, birth dates, lineups, and substitutions audited from the files.
+- [ ] Official briefs were not in `docs/assessment_briefs/` on 7 November 2026. The folder was empty.
+- [ ] Event-level schema, event-code checks, and per-90 features. Not started.
+
 ## Dataset gate (before slides are final)
 
 Copied here so the proposal cannot be finished on an unseen schema. Operational detail lives in [../data/data_sources.md](../data/data_sources.md).
 
-- [ ] Download original files from the provider or research archive.
-- [ ] Record provider, download date, version, licence, and citations.
-- [ ] Verify player metadata (birth date, role), match links, event schema, and competition labels.
-- [ ] Verify a method for minutes played, including substitutions.
-- [ ] Count eligible forwards aged 18–23 on a stated reference date.
-- [ ] Check missing values, duplicate IDs, impossible events, and event-code consistency.
-- [ ] Confirm each proposed indicator is observable in the files.
-- [ ] If a multi-league comparison is not defensible, restrict the study to one league and say why.
+- [x] Download original metadata and match files from the Figshare article URLs. Events archive still outstanding.
+- [x] Record provider, download date, version, licence, and citations in the provenance manifest.
+- [x] Verify player birth date and role, match links, and competition labels. Event schema remains open.
+- [ ] Verify a method for minutes played. Substitution minutes were inspected. Exact minutes are not available from the match file alone.
+- [x] Count eligible forwards aged 18–23 on the proposed date 1 August 2017. The date is not final. Central strikers cannot be counted from these files.
+- [ ] Check impossible events and event-code consistency. Requires `events.zip`. Duplicate ids and missing player links were checked for the downloaded files.
+- [ ] Confirm each proposed indicator in the event records. Expected goals and market value were not found in the inspected metadata or name maps.
+- [x] Restrict the current pilot to English first division (`wyId` 364), with the reason in `docs/data_audit.md`.
 
 ## Phase 0 (this scaffold)
 
@@ -68,9 +78,8 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 
 ## Explicitly not started
 
-- Player data and any download or scrape.
-- Data dictionary and feature definitions (they need a real schema).
-- Literature matrix (sources not yet read).
-- Notebooks, source code, tests, and figures.
+- `events.zip` and any event-level metric.
+- Player rankings, composite scores, and charts.
+- Literature matrix (the data paper was read for provenance; the wider matrix is still open).
 - Power BI report.
 - Assessment 1 slides and Assessment 2 paper.

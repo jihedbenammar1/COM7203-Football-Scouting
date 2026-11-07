@@ -2,7 +2,8 @@
 
 **Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University  
 **Student:** Jihed  
-**Status:** Phase 0 — project scaffolding only (7 November 2026)  
+**Status:** Phase 1A metadata audit complete on 7 November 2026. Match events not yet downloaded.  
+**Audit:** [docs/data_audit.md](docs/data_audit.md)  
 **Working reference:** [planning/COM7203_Football_Project_Blueprint.md](planning/COM7203_Football_Project_Blueprint.md)
 
 This repository holds the planning and, later, the reproducible analysis for a historical case study. Phase 0 creates the folder layout and working documents. It does not contain match data, player statistics, figures, slides, or a journal paper.
@@ -15,16 +16,22 @@ Data-Driven Football Scouting: Identifying and Comparing Young Attacking Players
 
 How can event-level football data and appropriate visualisations support the identification and comparison of young attacking players for recruitment decision support?
 
+## Phase 1A result
+
+The Figshare collection *Soccer match event dataset* (version 5) is the pilot source. The England file is the competition named **English first division** (`wyId` 364): 380 matches from 11 August 2017 to 13 May 2018 UTC. Under a proposed rule — squad appearance, source role `Forward`, completed age 18–23 on 1 August 2017 — there are **39** players. Central strikers cannot be counted. Exact minutes are not stored. `events.zip` (77,323,413 bytes, one archive for all events) was not downloaded.
+
+The research question is unchanged. Details, checksums, and limits are in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
+
 ## Working scope
 
 Provisional historical case study of young attacking players in the 2017/18 European men's league seasons. The intended contribution is an interpretable, documented proof of concept for recruitment decision support: data-quality checks, player-level performance features with clear denominators, justified comparisons, and visualisations a scout can read.
 
 The coursework is a case study. It is not a live scouting service, a player-valuation model, or a production recommendation system. Any later link to a wider ScoutMind idea stays outside this assessment.
 
-These choices are **provisional** until the data audit in Phase 1:
+These choices stay open after the metadata audit:
 
-- Source dataset (Wyscout public event data is the leading candidate; StatsBomb Open Data is a fallback).
-- Whether the cohort is broad forwards or a narrower striker group.
+- Event records are not downloaded yet. StatsBomb remains a fallback only if the Figshare events file cannot support the study.
+- The counted group is source-labelled forwards. A narrower striker group is not identifiable in these files.
 - Age reference date, playing-time threshold, and one league versus several leagues.
 - Which event-derived indicators are actually observable.
 - Whether a composite profile is justified after a descriptive analysis.
@@ -62,10 +69,12 @@ COM7203-Football-Scouting/
 ├── README.md
 ├── .gitignore
 ├── planning/          # charter, decisions, assessment checklist, AI log, blueprint
-├── literature/        # empty until sources are read in Phase 1
+├── docs/              # data audit, data dictionary; assessment briefs folder is empty
+├── literature/        # empty until sources are read
 ├── data/
-│   ├── raw/           # future original downloads; gitignored except .gitkeep
-│   ├── processed/     # future generated tables; gitignored except .gitkeep
+│   ├── raw/wyscout/   # original downloads; gitignored
+│   ├── processed/     # script output; gitignored
+│   ├── provenance/    # tracked checksum manifest
 │   └── data_sources.md
 ├── notebooks/         # exploration, with notes, after the data audit
 ├── src/               # cleaning and features, after definitions are agreed
@@ -77,20 +86,20 @@ COM7203-Football-Scouting/
 └── evidence/          # AI-use exports and cited appendices
 ```
 
-`literature/`, `notebooks/`, `src/`, `tests/`, `visuals/`, `powerbi/`, `presentation/`, `paper/`, and `evidence/` contain only placeholders. Processed results and raw datasets are ignored by git so large files are not committed by mistake.
+Raw datasets and `data/processed/` are ignored by Git. The provenance manifest is tracked. `src/audit_wyscout.py` and `tests/test_data_audit.py` are the Phase 1A checks. Notebooks, visuals, slides, and the paper are still empty.
 
 ## How to continue
 
-1. Read the charter and mark any scope change in [planning/decisions_log.md](planning/decisions_log.md).
-2. Confirm the official assessment brief, templates, and generative-AI rules on Moodle.
-3. Only then download original data into `data/raw/` and record provider, date, version, licence, and file names in [data/data_sources.md](data/data_sources.md).
-4. Inspect the real schema before naming metrics or writing feature code.
-5. Add a dated entry to [planning/ai_usage_log.md](planning/ai_usage_log.md) whenever a generative tool is used, and keep exports in `evidence/`.
+1. Re-run `py -3 src/audit_wyscout.py` and `py -3 -m unittest discover -s tests -v`, then read [docs/data_audit.md](docs/data_audit.md).
+2. Decide whether to approve `events.zip` (77,323,413 bytes; URL in the manifest).
+3. Confirm the official assessment brief and templates. `docs/assessment_briefs/` is empty.
+4. Keep the age rule provisional until you accept it in the decisions log.
+5. Add a dated entry to [planning/ai_usage_log.md](planning/ai_usage_log.md) whenever a generative tool is used.
 
-Python 3.12 or 3.13 is the proposed interpreter. Package versions will be pinned in a requirements file when the analysis stack is chosen. No virtual environment is created in Phase 0.
+The audit uses the Python standard library only. It was run with Python 3.15.0 and Python 3.10.2. No virtual environment was created.
 
 ## Academic integrity
 
 Submitted work must show your own reasoning and skills. Planning support from Cursor is logged. Do not treat draft sentences in this repository as text ready to submit. Do not invent player attributes, expected-goals values, fees, results, citations, or validation scores. Read each source yourself before citing it. Keep performance association separate from causation, future potential, and financial value.
 
-The two literature leads named in the blueprint (Pappalardo et al., 2019, data descriptor; Pappalardo et al., 2019, PlayeRank) are starting points only. They are **TO VERIFY** by reading the papers. No further references are listed until they have been read.
+The data-descriptor paper was read for this audit. The PlayeRank paper named in the blueprint has not been read for a literature review. No further references are listed until they have been read.
