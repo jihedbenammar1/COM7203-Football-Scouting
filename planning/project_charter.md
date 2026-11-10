@@ -17,7 +17,7 @@ Data-Driven Football Scouting: Identifying and Comparing Young Attacking Players
 
 How can event-level football data and appropriate visualisations support the identification and comparison of young attacking players for recruitment decision support?
 
-This question is unchanged after the Phase 1A audit. The England count uses the source role `Forward`. That is an operational choice, not a new research question. Central strikers cannot be separated in these files (decision D015).
+This question is still the approved question. Phase 2A proposes a narrower wording in [research_design_v1.md](research_design_v1.md) (decision D024). That proposal is not adopted. The England count uses the source role `Forward`. Central strikers cannot be separated in these files (decision D015).
 
 ## Context
 
@@ -130,7 +130,7 @@ All of these block Phase 1 analysis. They do not block this scaffold.
 | 5 | Is a five-league comparison fair, or should the pilot be one league? | Pilot is English first division, `wyId` 364. Expansion is not the next step. |
 | 6 | Which charts are justified, and is a composite score warranted? | TO VERIFY after descriptive results |
 | 7 | Does the module accept CRISP-DM as the named methodology? | TO VERIFY with the brief and lecturer |
-| 8 | What are the official weight, length, slide count, referencing, and AI-disclosure rules? | TO VERIFY. `docs/assessment_briefs/` was empty on 7 November 2026. |
+| 8 | What are the official weight, length, slide count, referencing, and AI-disclosure rules? | TO VERIFY. `docs/assessment_briefs/` was still empty on 10 November 2026. The storyboard follows the blueprint's seven headings only. |
 | 9 | Which Python version and libraries, and is Power BI expected or optional? | Audit script uses the standard library. Analysis libraries still TO VERIFY. |
 | 10 | What attribution does the chosen licence require on figures? | Files are CC BY 4.0. The caption wording is still to be taken from the licence. |
 

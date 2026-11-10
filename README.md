@@ -2,7 +2,7 @@
 
 **Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University  
 **Student:** Jihed  
-**Status:** Phase 1B complete on 7 November 2026. England events audited. Other leagues remain inside `events.zip` and were not parsed.  
+**Status:** Phase 2A research design drafted on 10 November 2026. England events remain the only parsed league. The approved research question is unchanged.  
 **Audit:** [docs/data_audit.md](docs/data_audit.md)  
 **Working reference:** [planning/COM7203_Football_Project_Blueprint.md](planning/COM7203_Football_Project_Blueprint.md)
 
@@ -20,7 +20,7 @@ How can event-level football data and appropriate visualisations support the ide
 
 The Figshare collection *Soccer match event dataset* (version 5) is the pilot source. The England file is the competition named **English first division** (`wyId` 364): 380 matches from 11 August 2017 to 13 May 2018 UTC. `events_England.json` has **643,150** events. Under the proposed rule — squad appearance, source role `Forward`, completed age 18–23 on 1 August 2017 — there are **39** players: 30 with at least one event and 9 bench-only players with none. Central strikers cannot be counted. Exact minutes and per-90 rates are still not justified.
 
-The research question is unchanged. Details, checksums, and limits are in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
+The research question is unchanged. A proposed narrower wording is in [planning/research_design_v1.md](planning/research_design_v1.md) and is not adopted. Details, checksums, and limits are in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
 
 ## Working scope
 
@@ -90,9 +90,9 @@ Raw datasets and `data/processed/` are ignored by Git. The provenance manifest i
 
 ## How to continue
 
-1. Re-run `py -3 src/audit_wyscout.py` and `py -3 -m unittest discover -s tests -v`, then read [docs/data_audit.md](docs/data_audit.md).
-2. Decide whether to approve `events.zip` (77,323,413 bytes; URL in the manifest).
-3. Confirm the official assessment brief and templates. `docs/assessment_briefs/` is empty.
+1. Read [planning/research_design_v1.md](planning/research_design_v1.md) and accept or reject the proposed question.
+2. Confirm the official assessment brief and templates. `docs/assessment_briefs/` was still empty on 10 November 2026.
+3. Read the two papers marked as not fully available before citing them beyond the reading notes.
 4. Keep the age rule provisional until you accept it in the decisions log.
 5. Add a dated entry to [planning/ai_usage_log.md](planning/ai_usage_log.md) whenever a generative tool is used.
 

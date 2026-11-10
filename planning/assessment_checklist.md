@@ -1,8 +1,8 @@
 # Assessment checklist
 
 **Module:** COM7203, Leeds Trinity University  
-**Updated:** 7 November 2026  
-**Status:** Phase 1B England event audit done. Other leagues not parsed. No assessed slides or paper.
+**Updated:** 10 November 2026  
+**Status:** Phase 2A research design drafted. Official briefs still missing. No assessed slides or paper.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -51,7 +51,7 @@ Content headings below follow the blueprint's reading of the lecturer template. 
 - [x] Original metadata and `matches.zip` downloaded. Checksums recorded.
 - [x] `events.zip` left undownloaded in Phase 1A. The student placed it before Phase 1B.
 - [x] England competition, roles, birth dates, lineups, and substitutions audited from the files.
-- [ ] Official briefs were not in `docs/assessment_briefs/` on 7 November 2026. The folder was empty.
+- [ ] Official briefs were not in `docs/assessment_briefs/` on 7 November 2026 or on 10 November 2026. The folder was empty.
 - [x] England event schema and event-code checks. See Phase 1B below.
 - [ ] Per-90 features. Not justified. Do not calculate them yet.
 
@@ -85,9 +85,18 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 - [x] Tests added in `tests/test_england_events.py`.
 - [ ] Student review of the metric rules before any player comparison.
 
+## Phase 2A research design
+
+- [x] Approved research question reviewed. A narrower question is proposed and not adopted.
+- [x] Seven sources recorded with DOIs. Two full texts were not accessible and are marked as such.
+- [x] Descriptive method and rejected alternatives written in `planning/research_design_v1.md`.
+- [x] Metric rules written in `docs/metrics_decisions.md`. No player values calculated.
+- [x] Seven-slide storyboard drafted from the blueprint, not from a lecturer file in this repository.
+- [ ] Student accepts or rejects the proposed question.
+- [ ] Full texts of O'Donoghue et al. (2012) and Perin et al. (2018) read, or those claims removed.
+
 ## Explicitly not started
 
-- Player rankings, composite scores, and charts.
-- Literature matrix (the data paper was read for provenance; the wider matrix is still open).
+- Player rankings, composite scores, and drawn charts.
 - Power BI report.
 - Assessment 1 slides and Assessment 2 paper.
