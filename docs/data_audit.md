@@ -1,10 +1,13 @@
-# Phase 1A data audit
+# Data audit
 
-**Date:** 7 November 2026  
-**Scope:** Original Figshare metadata for the soccer match-event collection. English first division, 2017/18, as the pilot.  
-**Script:** `src/audit_wyscout.py`  
+**Phase 1A date:** 7 November 2026. Metadata and matches.  
+**Phase 1B date:** 7 November 2026. England events only.  
+**Scope:** English first division, 2017/18, as the pilot.  
+**Scripts:** `src/audit_wyscout.py`, `src/audit_england_events.py`  
 **Manifest:** `data/provenance/wyscout_figshare_manifest.json`  
 **Research question:** unchanged.
+
+The Phase 1A sections below keep the metadata findings. Where they say the events archive was not opened, that was true on the first pass. The Phase 1B section is the event-record check.
 
 This note records what was downloaded, what the files contain, and whether a young-forward comparison is feasible. It is not a player ranking and it does not estimate per-90 rates.
 
@@ -58,18 +61,9 @@ The two CSV maps were published on 28 January 2020. They are original Figshare f
 
 The seven members sum to **1,941** matches. The paper's narrative says "around 1,941 matches". That total matches. The paper's Table 1 did not appear as numbers in the HTML text that was read, so the paper's per-competition counts were not copied from the table.
 
-## What was not obtained
+## What Phase 1A left unopened
 
-`events.zip` is the only file on the Events article.
-
-- DOI: 10.6084/m9.figshare.7770599.v1
-- URL: https://ndownloader.figshare.com/files/14464685
-- Size: **77,323,413 bytes**
-- Figshare MD5: `7c20e8647e7eda58d7838a0c7b1ec6ab`
-
-Figshare does not offer a separate England events file. The zip's internal names were not opened, so it is not yet verified that the archive is split by league. The collection description says the release covers seven competitions. Event JSON was not inspected. Goals, assists, and expected goals were therefore not measured from events.
-
-Coaches and referees were also left undownloaded. They are not needed for this cohort check.
+Phase 1A did not download `events.zip`. The student later placed that original file, and Phase 1B verified it. Figshare still does not offer a separate England events file. Coaches, referees, and `playerank.json` remain undownloaded.
 
 ## Competitions and the England pilot
 
@@ -179,15 +173,15 @@ On 8,360 England lineup rows (760 × 11), `goals` is a string:
 
 `redCards` and `yellowCards` are not credible as counts. Non-zero `redCards` runs from 10 to 99 (37 rows) and never stores `1`. Non-zero `yellowCards` runs from 2 to 97 (1,061 rows) and never stores `1`. A player cannot receive 97 yellow cards in a match. The non-zero numbers sit in the same range as substitution minutes, and `0` is the other stored value. The working reading is that `0` means no card and any other value is the match minute. That reading is inferred from the values. It is not a label inside the JSON. All 37 non-zero lineup `redCards` rows are players who are not `playerOut` in that team-match, which fits a sending-off rather than a substitution, if the minute reading is right. Two bench rows also have a non-zero `redCards` value.
 
-The 2020 tag map has tags named `red_card`, `yellow_card`, and `second_yellow_card`. The events file may be able to confirm the minute. Until then, do not treat the lineup field as a confirmed exit time, and do not treat it as a count.
+The 2020 tag map has tags named `red_card`, `yellow_card`, and `second_yellow_card`. Phase 1B compares those tags with the stored numbers. The comparison supports a card-minute reading. It does not turn the field into minutes played.
 
 ## Indicators that were not measured
 
 | Indicator | Where it would have to be | What was found |
 |---|---|---|
-| Expected goals | Player, match, lineup, event-name map, tag map | No field or label contains expected goals or `xg`. Event records were not opened. |
-| Market value | Player keys | No such field. |
-| Assists | Lineup keys; tag map | Lineup rows have no assist field. The tag map has tag 301, label `assist`, and tag 302, label `keyPass`. Presence in the event records was not checked. |
+| Expected goals | Player, match, lineup, event-name map, tag map, England events | No field or label contains expected goals or `xg`. Phase 1B did not calculate it. |
+| Market value | Player keys and England events | No such field. |
+| Assists | Tag 301, label `assist` | Counted in Phase 1B as a tag frequency. The tag map does not define the assist rule. |
 | Accurate minutes | Match file | Not stored. See below. |
 
 ## Age reference: 1 August 2017 is a proposal
@@ -262,19 +256,131 @@ What it does not support:
 
 Per-90 rates are therefore not justified yet. The denominator would be an approximation with a bias that has not been measured.
 
+## Phase 1B: England events
+
+The student placed `data/raw/wyscout/events.zip` before this pass. The audit did not download it again and did not change the archive. Only `events_England.json` was extracted.
+
+### Archive
+
+| Check | Result |
+|---|---|
+| Local size | 77,323,413 bytes, matching the Figshare size |
+| MD5 | `7c20e8647e7eda58d7838a0c7b1ec6ab`, matching Figshare `computed_md5` |
+| SHA-256 | `877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45` |
+| Extracted England file | 188,888,614 bytes, equal to the zip member's uncompressed size |
+| Extracted SHA-256 | `301599543aa1a7fa457bb8ef33c9fe860bf81dca65d418d618d68abcda3defad` |
+
+Zip members, uncompressed then compressed:
+
+| Member | Uncompressed | Compressed |
+|---|---:|---:|
+| `events_England.json` | 188,888,614 | 15,243,822 |
+| `events_European_Championship.json` | 22,954,338 | 1,869,471 |
+| `events_France.json` | 186,374,196 | 15,045,334 |
+| `events_Germany.json` | 152,916,631 | 12,357,554 |
+| `events_Italy.json` | 190,544,685 | 15,421,577 |
+| `events_Spain.json` | 184,164,406 | 14,944,383 |
+| `events_World_Cup.json` | 29,981,214 | 2,440,430 |
+
+The other six members were not extracted and were not parsed.
+
+### Schema and quality
+
+The England file is a JSON list of **643,150** events. `id` is a unique integer on every row: 643,150 distinct values, no duplicates, no nulls. Every row has `eventId`, `eventName`, `eventSec`, `id`, `matchId`, `matchPeriod`, `playerId`, `positions`, `subEventId`, `subEventName`, `tags`, and `teamId`.
+
+`eventSec` is numeric on every row (643,143 floats and 7 integers). None is negative and none is over 3,600 seconds. Periods are only `1H` (323,574) and `2H` (319,576). There is no extra time and no penalty period.
+
+Event names, and they match the 2020 map labels:
+
+| eventName | Rows |
+|---|---:|
+| Pass | 328,657 |
+| Duel | 176,688 |
+| Others on the ball | 51,085 |
+| Free Kick | 36,423 |
+| Interruption | 27,535 |
+| Shot | 8,451 |
+| Foul | 8,138 |
+| Save attempt | 3,349 |
+| Offside | 1,558 |
+| Goalkeeper leaving line | 1,266 |
+
+All 1,558 Offside rows store `subEventId` and `subEventName` as empty strings. Those pairs are absent from `eventid2name.csv`, which expects Offside subevent 60. For every pair that is in the map, the event name agrees with the map. No tag id falls outside `tags2name.csv`. The file contains 910,134 tag objects, and each object has only the key `id`.
+
+Positions: 643,032 events have two points and 118 have one point. All 118 single-point events are Fouls. Every point has numeric `x` and `y`, and none falls outside 0–100.
+
+### Links to matches, teams, and players
+
+All 380 England matches have events. No event `matchId` falls outside that match file. Events per match run from 1,387 to 1,979, with a median of 1,691. Every `teamId` is in `teams.json` and is one of the two teams in that match.
+
+The only `playerId` missing from `players.json` is `0`, on 48,031 events. Those same 48,031 events are the squad-link failures, so every real player id in the event file is in both `players.json` and that match's squad lists. `playerId` 0 is concentrated in Interruption (27,527), Duel (18,115), and Free Kick (2,277), with 60 Fouls, 41 Others on the ball, 6 Passes, 3 Offsides, 1 Shot, and 1 Save attempt. The four England bench ids that are missing from `players.json` do not appear as event `playerId` values.
+
+The 18,115 unassigned duels split into Ground defending duel 6,206, Ground attacking duel 4,841, Ground loose ball duel 4,096, and Air duel 2,972.
+
+### Published-label counts
+
+These counts use the event names and tag labels in the 2020 maps. They are not new metric definitions.
+
+| Rule used | Count |
+|---|---:|
+| `eventName` Shot | 8,451, all with subevent Shot |
+| `eventName` Pass | 328,657 |
+| Pass plus tag 1801 `accurate` | 271,280 |
+| Pass plus tag 1802 `not accurate` | 57,377 |
+| `eventName` Duel | 176,688 |
+| Tag 302 `keyPass`, any event | 2,283, of which 1,749 are Passes |
+| Tag 301 `assist`, any event | 617, of which 517 are Passes |
+| Tag 101 `Goal` on a Shot | 914 |
+| Tag 101 `Goal`, any event | 2,007 |
+
+Every Pass has exactly one of tag 1801 or tag 1802. The two accuracy counts add to 328,657. Pass subtypes also add to 328,657: Simple pass 251,405, High pass 25,067, Head pass 21,332, Cross 12,251, Launch 10,247, Smart pass 5,881, Hand pass 2,474. Duel subtypes add to 176,688: Ground attacking duel 53,859, Ground defending duel 53,737, Air duel 37,760, Ground loose ball duel 31,332.
+
+The Goal tag is not a shot-goal count. Of 2,007 Goal tags, 914 are on Shot, 1,019 are on Save attempt, and 74 are on Free Kick. The assist tag is also not confined to passes: Pass 517, Free Kick 76, Duel 16, Shot 4, Others on the ball 4. The keyPass tag splits as Pass 1,749, Free Kick 467, Duel 58, Shot 7, Others on the ball 2. The tag map names `assist` and `keyPass`. It does not state Wyscout's rule for either tag, so neither count is adopted as a conventional assist or key-pass total.
+
+The own-goal tag appears on 27 Others on the ball events and 2 Pass events. That is a tag frequency, not an official own-goal table. The lineup `ownGoals` field remains unusable.
+
+Expected goals, market value, exact minutes, and per-90 rates were not calculated.
+
+### Young-forward cohort
+
+The Phase 1A rule is unchanged: squad appearance, `role.name` Forward, completed age 18–23 on 1 August 2017. That rule still selects 39 players. Squad lists put 30 of them on the pitch at least once and 9 on the bench only.
+
+All 30 on-pitch players have at least one event. All 9 bench-only players have zero events. The group totals below are therefore the 30 on-pitch players. They are not a ranking and they are not per 90 minutes.
+
+| Group total | Value |
+|---|---:|
+| Events | 16,375 |
+| Passes | 6,450 |
+| Accurate passes | 5,027 |
+| Duels | 7,347 |
+| Shots | 587 |
+| Assist tags | 41 |
+| keyPass tags | 84 |
+
+### Playing time
+
+`eventSec` is seconds from the start of the current half. The last event in a half is a lower bound on the half, not the final whistle. In the first half the maximum `eventSec` has median 2,814.51 seconds, about 46.9 minutes. It exceeds 45 minutes in 377 of 380 halves and 50 minutes in 10. In the second half the median maximum is 2,943.72 seconds, about 49.1 minutes. It exceeds 45 minutes in 379 halves and 50 minutes in 92.
+
+The subevent `Whistle` is not an end marker. It appears in 83 first halves and 80 second halves, and its median `eventSec` is about 29.1 minutes in the first half and 27.5 minutes in the second.
+
+The lineup card fields do match card-event times under a clock of `eventSec / 60` in the first half and `45 + eventSec / 60` in the second. There are 22 `red_card` tag events. All 22 have a non-zero stored red value, and 21 are within one minute of that clock (median absolute difference 0.39 minutes). There are 19 `second_yellow_card` tag events. Seventeen of them match a stored red minute, all within one minute. The 39 non-zero stored red rows are exactly those 22 red tags plus those 17 second-yellow tags, with none left over. Two second-yellow tags have no stored red value. Yellow tags: 1,180 events, 1,178 compared with a stored yellow minute, 1,074 within one minute, median absolute difference 0.54 minutes. Two stored non-zero yellow rows have no yellow tag.
+
+That supports reading the stored card numbers as card minutes. It does not give minutes played. Entry still depends on the substitution chain, five team-matches still store substitutions as the string `null`, and the final whistle is not in the file. Exact minutes and per-90 rates remain unjustified.
+
 ## Recommendation
 
-**Proceed with the English first division (`wyId` 364) as the single-league case. Do not expand to five leagues in the next step. Do not drop this dataset on the evidence so far.**
+**Keep the English first division (`wyId` 364) as the single-league case. Do not expand to the other leagues in the next step. Do not drop this dataset.**
 
-The metadata identify a real 2017/18 league season, a squad-based forward group, and birth dates that can support an age rule. The source role is broader than central striker. Exact minutes and event metrics are not in hand.
+Event frequencies for shots, passes, pass accuracy, and duels can be counted from the published labels, with the playerId 0 duel caveat. Goal, assist, and keyPass tags can be reported only with the event type attached. Exact minutes and per-90 rates should stay out of the comparison until a minutes method is written and its error is measured. Central strikers still cannot be identified. The age rule is still the 1 August 2017 proposal.
 
-The next analytical step needs `events.zip`, or an explicit decision to stop at squad description without event rates. Expanding leagues would add sample size and would also add the league-context problem the charter already flags. StatsBomb was not audited in this phase.
+StatsBomb was not audited. Rankings, dashboards, models, and slides were not built.
 
 ## Reproduce
 
 ```text
 py -3 src/audit_wyscout.py
+py -3 src/audit_england_events.py
 py -3 -m unittest discover -s tests -v
 ```
 
-Compare the JSON summary with this note. If a count here disagrees with the script, the script on these files is the check to trust, and this note should be corrected.
+The second script reads the local zip and the extracted England file. It does not download. Compare `data/processed/phase1b_england_events_summary.json` with this note. If a count here disagrees with the script, the script on these files is the check to trust, and this note should be corrected.

@@ -2,7 +2,7 @@
 
 **Module:** COM7203, Leeds Trinity University  
 **Updated:** 7 November 2026  
-**Status:** Phase 1A metadata audit done. Events archive not opened. No assessed slides or paper.
+**Status:** Phase 1B England event audit done. Other leagues not parsed. No assessed slides or paper.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -49,22 +49,23 @@ Content headings below follow the blueprint's reading of the lecturer template. 
 - [x] Figshare collection version, licence, citation, and file URLs checked against the API.
 - [x] Scientific Data paper read from the Nature page and Crossref. Collection v2 in the paper versus v5 downloaded is recorded.
 - [x] Original metadata and `matches.zip` downloaded. Checksums recorded.
-- [x] `events.zip` left undownloaded at 77,323,413 bytes pending approval.
+- [x] `events.zip` left undownloaded in Phase 1A. The student placed it before Phase 1B.
 - [x] England competition, roles, birth dates, lineups, and substitutions audited from the files.
 - [ ] Official briefs were not in `docs/assessment_briefs/` on 7 November 2026. The folder was empty.
-- [ ] Event-level schema, event-code checks, and per-90 features. Not started.
+- [x] England event schema and event-code checks. See Phase 1B below.
+- [ ] Per-90 features. Not justified. Do not calculate them yet.
 
 ## Dataset gate (before slides are final)
 
 Copied here so the proposal cannot be finished on an unseen schema. Operational detail lives in [../data/data_sources.md](../data/data_sources.md).
 
-- [x] Download original metadata and match files from the Figshare article URLs. Events archive still outstanding.
-- [x] Record provider, download date, version, licence, and citations in the provenance manifest.
-- [x] Verify player birth date and role, match links, and competition labels. Event schema remains open.
-- [ ] Verify a method for minutes played. Substitution minutes were inspected. Exact minutes are not available from the match file alone.
-- [x] Count eligible forwards aged 18–23 on the proposed date 1 August 2017. The date is not final. Central strikers cannot be counted from these files.
-- [ ] Check impossible events and event-code consistency. Requires `events.zip`. Duplicate ids and missing player links were checked for the downloaded files.
-- [ ] Confirm each proposed indicator in the event records. Expected goals and market value were not found in the inspected metadata or name maps.
+- [x] Download original metadata and match files from the Figshare article URLs. The student placed `events.zip`; Phase 1B verified it.
+- [x] Record provider, version, licence, citations, and checksums in the provenance manifest.
+- [x] Verify player birth date and role, match links, competition labels, and the England event schema.
+- [ ] Verify a method for minutes played. Card minutes match event tags. Exact minutes are still not available.
+- [x] Count eligible forwards aged 18–23 on the proposed date 1 August 2017. The date is not final. Thirty of 39 have events. Central strikers cannot be counted from these files.
+- [x] Check England event identity, coordinates, and event-code agreement. Offside subtype fields are empty on 1,558 rows.
+- [x] Confirm which indicators the England events support. Expected goals and market value are absent. Per-90 rates are not calculated.
 - [x] Restrict the current pilot to English first division (`wyId` 364), with the reason in `docs/data_audit.md`.
 
 ## Phase 0 (this scaffold)
@@ -76,9 +77,16 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 - [ ] Official brief checked (see the list at the top).
 - [ ] Git commit created only after that review, if you want version control.
 
+## Phase 1B England events
+
+- [x] Archive size and MD5 checked against Figshare. SHA-256 recorded.
+- [x] Only `events_England.json` extracted. Other members listed and left inside the zip.
+- [x] Record count, links, cohort appearances, and published-label metrics written in `docs/data_audit.md`.
+- [x] Tests added in `tests/test_england_events.py`.
+- [ ] Student review of the metric rules before any player comparison.
+
 ## Explicitly not started
 
-- `events.zip` and any event-level metric.
 - Player rankings, composite scores, and charts.
 - Literature matrix (the data paper was read for provenance; the wider matrix is still open).
 - Power BI report.

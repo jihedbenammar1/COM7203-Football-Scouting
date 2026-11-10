@@ -1,6 +1,6 @@
 # Project charter
 
-**Status:** Working charter. Phase 1A metadata audit is recorded in `docs/data_audit.md`. Not a completed proposal.  
+**Status:** Working charter. Phase 1A and Phase 1B are recorded in `docs/data_audit.md`. Not a completed proposal.  
 **Date opened:** 7 November 2026  
 **Phase 1A note added:** 7 November 2026  
 **Student:** Jihed  
@@ -58,14 +58,14 @@ If minutes played or forward roles cannot be recovered reliably, narrow the ques
 
 ## Dataset candidates
 
-Neither candidate is selected. Schemas, licences, and coverage below are taken from the planning blueprint and are **TO VERIFY** by opening the original files. Details and the empty provenance log are in [../data/data_sources.md](../data/data_sources.md).
+C1 is the pilot source after the England event audit. C2 has not been opened. Details and checksums are in [../data/data_sources.md](../data/data_sources.md).
 
 | ID | Candidate | Role | Status |
 |---|---|---|---|
-| C1 | Figshare collection *Soccer match event dataset*, version 5 (Pappalardo and Massucco, 2019). Paper: Pappalardo et al. (2019), *Scientific Data*. | Pilot source. Metadata and matches retrieved. `events.zip` not yet retrieved. | Provisional, pending the events file |
+| C1 | Figshare collection *Soccer match event dataset*, version 5 (Pappalardo and Massucco, 2019). Paper: Pappalardo et al. (2019), *Scientific Data*. | Pilot source. Metadata, matches, and England events audited. Other event leagues not parsed. | Provisional, pending your acceptance of the metric rules |
 | C2 | StatsBomb Open Data (Hudl open-data repository) | Fallback if C1 events cannot support the study | TO VERIFY |
 
-Phase 1A downloaded C1 metadata from the Figshare article URLs. Do not replace those files with a Kaggle or GitHub copy. `events.zip` still needs approval before it is downloaded. The blueprint records that Week 4 guidance prefers original sources.
+Phase 1A downloaded C1 metadata from the Figshare article URLs. The student later placed the original `events.zip`. Phase 1B verified it and extracted only England. Do not replace those files with a Kaggle or GitHub copy. The blueprint records that Week 4 guidance prefers original sources.
 
 ## Stakeholders and use
 
@@ -124,8 +124,8 @@ All of these block Phase 1 analysis. They do not block this scaffold.
 | # | Question | Status |
 |---|---|---|
 | 1 | Is the cohort all source-labelled forwards, or central strikers only? | Forwards can be counted. Central strikers have no field. See D015. |
-| 2 | Is C1 acceptable, or is C2 required? | C1 metadata accepted for the England pilot. Events file still required before C2 is dropped. |
-| 3 | Can minutes played be rebuilt, including substitutions? | Substitution minutes exist. Exact minutes do not. See D016. |
+| 2 | Is C1 acceptable, or is C2 required? | England events were audited. C2 was not audited and is not the next step. |
+| 3 | Can minutes played be rebuilt, including substitutions? | Card times match event tags. Exact minutes and per-90 rates do not. See D021. |
 | 4 | Which calendar date defines age 18–23, and what minimum minutes is defensible? | 1 August 2017 is proposed only. It yields 39 England squad forwards. Not final. Minutes threshold still open. |
 | 5 | Is a five-league comparison fair, or should the pilot be one league? | Pilot is English first division, `wyId` 364. Expansion is not the next step. |
 | 6 | Which charts are justified, and is a composite score warranted? | TO VERIFY after descriptive results |

@@ -1,6 +1,6 @@
 # Data sources
 
-**Status:** Phase 1A retrieval complete for metadata. Event archive not retrieved.  
+**Status:** Phase 1B. Metadata and the England events file are local. Other event leagues stay inside the zip.  
 **Date:** 7 November 2026  
 **Manifest:** [provenance/wyscout_figshare_manifest.json](provenance/wyscout_figshare_manifest.json)  
 **Audit:** [../docs/data_audit.md](../docs/data_audit.md)
@@ -34,21 +34,22 @@ The collection page says to cite both the Scientific Data paper and the PlayeRan
 | `matches.zip` | `data/raw/wyscout/matches.zip` | 645,097 | `c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9` |
 | `eventid2name.csv` | `data/raw/wyscout/eventid2name.csv` | 1,001 | `ce7bafb341b36ab4c6093bf1c09c967e9cea10d4223724a1fc679086e5d16842` |
 | `tags2name.csv` | `data/raw/wyscout/tags2name.csv` | 1,754 | `e0bc1bd8ff6ea5339586fdfc3e8e9b285a4a18f1ae2f5868ccc9ec9cecc8a922` |
+| `events.zip` | `data/raw/wyscout/events.zip` | 77,323,413 | `877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45` |
+| `events_England.json` | `data/raw/wyscout/events_England.json` | 188,888,614 | `301599543aa1a7fa457bb8ef33c9fe860bf81dca65d418d618d68abcda3defad` |
 
-Local MD5 matches Figshare `computed_md5` for each of these files. Download URLs and article DOIs are in the manifest. England matches are the member `matches_England.json` inside `matches.zip`, not a separate download.
+Local MD5 matches Figshare `computed_md5` for the Figshare downloads, including `events.zip` (`7c20e8647e7eda58d7838a0c7b1ec6ab`). The student placed `events.zip`. The audit did not download it again. `events_England.json` was extracted from that zip and is not a separate Figshare file. England matches are the member `matches_England.json` inside `matches.zip`.
 
 ### Not retrieved
 
 | File | Bytes | Why it is still out |
 |---|---:|---|
-| `events.zip` | 77,323,413 | One file for the whole Events article. URL: https://ndownloader.figshare.com/files/14464685 . DOI 10.6084/m9.figshare.7770599.v1. MD5 `7c20e8647e7eda58d7838a0c7b1ec6ab`. Waiting for approval. |
 | `coaches.json` | 70,664 | Not needed for the cohort check. |
 | `referees.json` | 196,709 | Not needed for the cohort check. |
 | `playerank.json` | 6,241,757 | Derived rankings in the same collection. Not the event log. |
 
 ## C2 — StatsBomb Open Data
 
-Not audited in Phase 1A. Still a fallback only if the England events file cannot support the study. Licence and season coverage remain **TO VERIFY**.
+Not audited. The England events file can support event counts under the rules in `docs/data_audit.md`. StatsBomb stays unused unless that design is rejected. Licence and season coverage remain **TO VERIFY**.
 
 ## England pilot identified in the files
 
@@ -69,12 +70,12 @@ The string `2017/18` is not stored. The season is identified by that date range 
 - [x] Metadata and match files come from the Figshare article download URLs, not a repackage.
 - [x] Provider, retrieval date, version, licence, and citations are in the manifest.
 - [x] Player birth date and role, match links, and competition labels were inspected for the downloaded files.
-- [ ] Event schema. `events.zip` was not opened.
-- [ ] A minutes method is written and checked. The match file supports an approximation only. See the audit.
-- [x] Young forwards aged 18–23 on the proposed date 1 August 2017 were counted for England under a stated rule (39). Central strikers cannot be counted.
-- [x] Missing ids, duplicate ids, and inconsistent winner/score values were checked for the downloaded files.
-- [ ] Impossible events and event-code consistency. Requires the events archive.
-- [ ] Each performance indicator used in the study is confirmed in the event records. Expected goals and market value are absent from the inspected files and name maps. Assists exist as a tag name only.
+- [x] Event schema for England. The other leagues inside `events.zip` were listed and not parsed.
+- [ ] A minutes method is written and checked. Event time gives a lower bound on each half. Exact minutes and per-90 rates are not justified.
+- [x] Young forwards aged 18–23 on the proposed date 1 August 2017 were counted for England under a stated rule (39). Thirty have events. Nine bench-only players have none. Central strikers cannot be counted.
+- [x] Missing ids, duplicate ids, and inconsistent winner/score values were checked for the downloaded files. Event ids are unique.
+- [x] England event names agree with the 2020 map except 1,558 Offside rows whose subtype fields are empty.
+- [x] Shots, passes, pass accuracy, and duels can be counted from published labels. Goal, assist, and keyPass tags need the event type stated with them. Expected goals and market value are absent.
 - [x] The pilot is one league, English first division, until a multi-league design is justified.
 
 ## Schemas

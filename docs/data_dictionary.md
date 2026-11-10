@@ -1,6 +1,6 @@
 # Data dictionary
 
-**Status:** Phase 1A. Fields below were read from the local Figshare files. Event records were not opened.  
+**Status:** Phase 1B. Metadata fields were read in Phase 1A. The event section now records the England event file.  
 **Audit:** `docs/data_audit.md`  
 **Code:** `src/audit_wyscout.py`
 
@@ -121,7 +121,7 @@ On five England team-matches, `substitutions` is the string `null` instead of a 
 
 ## Name maps
 
-These 2020 CSV files were read. They describe names. They do not prove that every code occurs in `events.zip`.
+These 2020 CSV files were read. Phase 1B checked them against `events_England.json` only.
 
 ### eventid2name.csv
 
@@ -129,7 +129,7 @@ Header: `event,subevent,event_label,subevent_label`. 36 data rows.
 
 `event_label` values: Duel, Foul, Free Kick, Goalkeeper leaving line, Interruption, Offside, Others on the ball, Pass, Save attempt, Shot.
 
-The paper's data-records text lists seven event types (pass, foul, shot, duel, free kick, offside, and touch). This later map has ten labels. The events file was not opened, so neither list is confirmed against the event records.
+The paper's data-records text lists seven event types (pass, foul, shot, duel, free kick, offside, and touch). This later map has ten labels. All ten labels occur in the England events. The paper's shorter list is not the file's event vocabulary.
 
 ### tags2name.csv
 
@@ -137,10 +137,27 @@ Header: `Tag,Label,Description`. 59 data rows.
 
 Labels include `Goal`, `own_goal`, `assist`, `keyPass`, `red_card`, `yellow_card`, `second_yellow_card`, and `accurate`. No label or description in the file is expected goals, `xg`, a market value, or a price.
 
-## Event object
+## Event object (`events_England.json`)
 
-Not read. The paper lists these event fields: `eventId`, `eventName`, `subEventId`, `subEventName`, `tags`, `eventSec`, `id`, `matchId`, `matchPeriod`, `playerId`, `positions`, `teamId`. Treat that list as the paper's description until `events.zip` is opened. `matchPeriod` in the paper can be `1H`, `2H`, `E1`, `E2`, or `P`. `eventSec` is seconds from the start of the current half. That field is the closest published route to half length, and it was not checked.
+The file is a JSON list of 643,150 objects. Every object has these keys:
+
+| Field | Observed type | Notes |
+|---|---|---|
+| `id` | int | Unique. No nulls and no duplicates. |
+| `eventId` | int | Present on every row. |
+| `eventName` | str | One of the ten labels in `eventid2name.csv`. |
+| `subEventId` | int, or an empty string | Empty string on all 1,558 Offside rows. |
+| `subEventName` | str | Empty string on the same 1,558 Offside rows. The name map expects subevent 60 for Offside. |
+| `tags` | list of objects | 910,134 tag objects. Each object has only `id`. No unknown tag id. |
+| `eventSec` | float, or int on 7 rows | Seconds from the start of the half. No negative value and none over 3,600. |
+| `matchId` | int | All 380 England match ids occur. No event points outside that file. |
+| `matchPeriod` | str | `1H` or `2H` only. |
+| `playerId` | int | `0` on 48,031 rows. Every other id is in `players.json` and in that match squad. |
+| `positions` | list of `{x, y}` | Two points on 643,032 rows. One point on 118 Fouls. Coordinates are numeric and inside 0–100. |
+| `teamId` | int | Always a team in `teams.json` and one of the two teams in the match. |
+
+Tag ids used for the counts, resolved from `tags2name.csv`: `accurate` 1801, `not accurate` 1802, `assist` 301, `keyPass` 302, `Goal` 101, `red_card` 1701, `yellow_card` 1702, `second_yellow_card` 1703.
 
 ## Fields that are absent from the inspected files
 
-No inspected object contains expected goals, a market value, a transfer fee, a sub-role, a lineup position, a formation string, or a stored minutes-played value.
+No inspected object contains expected goals, a market value, a transfer fee, a sub-role, a lineup position, a formation string, or a stored minutes-played value. The Goal tag is not a single goal total: in England it also sits on Save attempt and Free Kick events.

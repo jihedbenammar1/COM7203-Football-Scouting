@@ -1,11 +1,11 @@
 # Data
 
-Phase 1A retrieved original Figshare metadata for the Pappalardo and Massucco soccer match-event collection. Match events were not downloaded.
+Phase 1A retrieved original Figshare metadata. Phase 1B verified the student-placed `events.zip` and extracted only the England events.
 
 | Path | What it is | Git |
 |---|---|---|
 | `data/raw/wyscout/` | Original downloads. Do not edit these files. | Ignored, except the parent `.gitkeep` |
-| `data/processed/` | Script output, including `phase1a_audit_summary.json` | Ignored, except `.gitkeep` |
+| `data/processed/` | Script output, including `phase1a_audit_summary.json` and `phase1b_england_events_summary.json` | Ignored, except `.gitkeep` |
 | `data/provenance/wyscout_figshare_manifest.json` | URLs, sizes, MD5 and SHA-256 | Tracked |
 | `data/data_sources.md` | Human register of the source and what is still unchecked | Tracked |
 | `docs/data_audit.md` | Findings | Tracked |
@@ -17,16 +17,15 @@ The manifest is outside `data/raw/` so Git can track it while ignoring the datas
 
 Python 3.10 or newer. The audit uses the standard library only. No pip packages are required. The run that produced the written findings used Python 3.15.0.
 
-From the repository root, with the six retrieved files in place:
+From the repository root, with the local files in place:
 
 ```text
 py -3 src/audit_wyscout.py
+py -3 src/audit_england_events.py
 py -3 -m unittest discover -s tests -v
 ```
 
-The script reads local files and writes `data/processed/phase1a_audit_summary.json`. It does not download. If a raw file is missing, place the original from the URL in the manifest and do not rename it.
-
-`events.zip` is deliberately absent. Its Figshare record is in the manifest under `files_not_retrieved`. Do not substitute a Kaggle or GitHub copy.
+Both scripts read local files. Neither downloads. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
 
 ## Checks the script repeats
 

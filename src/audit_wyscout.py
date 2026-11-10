@@ -928,8 +928,8 @@ def build_report() -> dict:
             "present": events_path.exists(),
             "members_listed_without_parsing_json": event_listing,
             "note": (
-                "Member names only. Event JSON is not loaded, so event fields, "
-                "goals, assists, and xG are not audited from match events."
+                "Member names only. This script does not parse event JSON. "
+                "England events are audited by src/audit_england_events.py."
             ),
         },
         "local_checksums": {

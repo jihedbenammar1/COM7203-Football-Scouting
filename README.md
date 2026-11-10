@@ -2,7 +2,7 @@
 
 **Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University  
 **Student:** Jihed  
-**Status:** Phase 1A metadata audit complete on 7 November 2026. Match events not yet downloaded.  
+**Status:** Phase 1B complete on 7 November 2026. England events audited. Other leagues remain inside `events.zip` and were not parsed.  
 **Audit:** [docs/data_audit.md](docs/data_audit.md)  
 **Working reference:** [planning/COM7203_Football_Project_Blueprint.md](planning/COM7203_Football_Project_Blueprint.md)
 
@@ -16,9 +16,9 @@ Data-Driven Football Scouting: Identifying and Comparing Young Attacking Players
 
 How can event-level football data and appropriate visualisations support the identification and comparison of young attacking players for recruitment decision support?
 
-## Phase 1A result
+## Phase 1B result
 
-The Figshare collection *Soccer match event dataset* (version 5) is the pilot source. The England file is the competition named **English first division** (`wyId` 364): 380 matches from 11 August 2017 to 13 May 2018 UTC. Under a proposed rule — squad appearance, source role `Forward`, completed age 18–23 on 1 August 2017 — there are **39** players. Central strikers cannot be counted. Exact minutes are not stored. `events.zip` (77,323,413 bytes, one archive for all events) was not downloaded.
+The Figshare collection *Soccer match event dataset* (version 5) is the pilot source. The England file is the competition named **English first division** (`wyId` 364): 380 matches from 11 August 2017 to 13 May 2018 UTC. `events_England.json` has **643,150** events. Under the proposed rule — squad appearance, source role `Forward`, completed age 18–23 on 1 August 2017 — there are **39** players: 30 with at least one event and 9 bench-only players with none. Central strikers cannot be counted. Exact minutes and per-90 rates are still not justified.
 
 The research question is unchanged. Details, checksums, and limits are in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
 
@@ -30,7 +30,7 @@ The coursework is a case study. It is not a live scouting service, a player-valu
 
 These choices stay open after the metadata audit:
 
-- Event records are not downloaded yet. StatsBomb remains a fallback only if the Figshare events file cannot support the study.
+- England event counts are in hand. StatsBomb remains unused. The other leagues in `events.zip` were not parsed.
 - The counted group is source-labelled forwards. A narrower striker group is not identifiable in these files.
 - Age reference date, playing-time threshold, and one league versus several leagues.
 - Which event-derived indicators are actually observable.

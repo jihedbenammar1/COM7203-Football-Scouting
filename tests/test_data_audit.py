@@ -1,8 +1,8 @@
 """Locks for the Phase 1A Wyscout metadata audit.
 
 The tests recompute checks from the local files. They do not store a sample
-of players. If ``events.zip`` is added later, update ``test_events_archive_not_in_phase_1a``
-after the events audit, rather than parsing that archive here.
+of players and they do not parse event JSON. England event records are locked
+in ``test_england_events.py``.
 """
 
 from __future__ import annotations
@@ -130,9 +130,17 @@ class DataAuditTest(unittest.TestCase):
         self.assertFalse(events["text_mentions_expected_goals_or_xg"])
         self.assertFalse(tags["text_mentions_market_or_price"])
 
-    def test_events_archive_not_in_phase_1a(self):
-        self.assertFalse((audit.RAW_DIR / "events.zip").exists())
-        self.assertFalse(self.report["events_zip"]["present"])
+    def test_events_archive_is_listed_without_parsing_json(self):
+        self.assertTrue((audit.RAW_DIR / "events.zip").exists())
+        self.assertEqual((audit.RAW_DIR / "events.zip").stat().st_size, 77_323_413)
+        self.assertTrue(self.report["events_zip"]["present"])
+        members = {
+            item["name"]: item["uncompressed_bytes"]
+            for item in self.report["events_zip"]["members_listed_without_parsing_json"]
+        }
+        self.assertEqual(members["events_England.json"], 188_888_614)
+        self.assertEqual(len(members), 7)
+        self.assertIn("does not parse event JSON", self.report["events_zip"]["note"])
 
 
 if __name__ == "__main__":
