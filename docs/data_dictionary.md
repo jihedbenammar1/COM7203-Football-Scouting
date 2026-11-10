@@ -183,6 +183,28 @@ Built by `src/build_player_participation.py` from `matches_England.json`. One ro
 
 `unknown_bench` is used when the substitution list is the string `null`. Those players are not coded as unused.
 
+## Player features (Phase 2C)
+
+Built by `src/build_player_features.py`. The match file has one row for every Phase 2B participation row. Definitions are in `docs/metrics_specification.md`.
+
+| Column | Meaning |
+|---|---|
+| `match_id`, `team_id`, `player_id`, `competition_id`, `season_id` | Identifiers. The first three are unique together. Observed competition and season are 364 and 181150. |
+| `participation_status` | Copied from Phase 2B. Events do not change it. |
+| `exposure_class` | `confirmed_on_pitch`, `confirmed_unused`, or `uncertain`. |
+| `performance_comparable` | True only for a confirmed on-pitch row. This is an exposure flag, not a statement that the ratio is stable. |
+| `event_count`, `shot_count`, `pass_attempts`, `accurate_passes`, `inaccurate_passes` | Observed counts. Accurate plus inaccurate equals pass attempts unless the row is flagged `pass_accuracy_tags_not_a_partition`. |
+| `pass_accuracy` | Accurate passes divided by pass attempts. Blank when the denominator is 0. |
+| `duel_count` and `duel_air`, `duel_ground_attacking`, `duel_ground_defending`, `duel_ground_loose`, `duel_other_subtype` | Published duel subtypes. `duel_other_subtype` is 0 in England. |
+| `keypass_tag_count`, `assist_tag_count`, `goal_tag_count` | Tag counts. The matching `*_by_event_type` column splits them by `eventName`. |
+| `shot_events_with_goal_tag` | Shot events that also have the Goal tag. Not a goals total. |
+| `shot_origin_count`, `pass_start_count`, `pass_end_count` | How many coordinates were stored. The coordinates themselves are in `phase2c_player_match_coordinates.jsonl`. |
+| `shot_origin_missing`, `pass_end_missing` | Shots without a first point, and passes without a second point. |
+| `minutes_played` | Always empty. |
+| `quality_flags` | Includes `confirmed_appearance_with_zero_events`, `unused_row_has_events`, and `unknown_row_has_events`. |
+
+The season file sums counts from confirmed on-pitch rows only. It adds `confirmed_on_pitch_appearances`, `zero_event_confirmed_appearances`, `unknown_participation_rows`, `unused_substitute_rows`, `team_ids`, `team_count`, and `no_on_pitch_exposure`. The cohort file is the same grain, filtered to the 39 provisional young forwards, including the nine with no on-pitch exposure.
+
 ## Fields that are absent from the inspected files
 
 No inspected object contains expected goals, a market value, a transfer fee, a sub-role, a lineup position, a formation string, or a stored minutes-played value. The Goal tag is not a single goal total: in England it also sits on Save attempt and Free Kick events.

@@ -2,7 +2,7 @@
 
 **Module:** COM7203, Leeds Trinity University  
 **Updated:** 10 November 2026  
-**Status:** Phase 2B participation table built and tested. Official briefs still missing. No assessed slides or paper. Phase 2C has not started.
+**Status:** Phase 2C feature tables built and tested. Official briefs still missing. No assessed slides or paper. D029 is still not accepted.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -101,8 +101,16 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 - [x] `null` substitution lists kept as unknown bench rows, not unused substitutes.
 - [x] Zero-event substitute appearances kept as on-pitch.
 - [x] Minutes played left empty. No per-90 values.
-- [x] Tests in `tests/test_player_participation.py`. Full suite passed on 10 November 2026 (29 tests).
-- [ ] Student review of D029 before Phase 2C uses the table.
+- [x] Tests in `tests/test_player_participation.py`. The 10 November 2026 suite before Phase 2C passed 29 tests.
+- [ ] Student review of D029. Phase 2C used the table under instruction and did not mark this accepted.
+
+## Phase 2C features
+
+- [x] Player-match counts, tag splits, and coordinates built from England events and the Phase 2B rows.
+- [x] Confirmed zero-event appearances retained. Unknown bench rows left uncertain. Unused rows with events flagged and excluded from on-pitch season sums.
+- [x] All 39 cohort players retained. Ratios with a zero denominator left blank. No minutes and no per-90 rates.
+- [x] Tests in `tests/test_player_features.py`.
+- [ ] Student review of the feature tables before any chart or model.
 
 ## Explicitly not started
 

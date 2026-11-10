@@ -5,7 +5,7 @@ Phase 1A retrieved original Figshare metadata. Phase 1B verified the student-pla
 | Path | What it is | Git |
 |---|---|---|
 | `data/raw/wyscout/` | Original downloads. Do not edit these files. | Ignored, except the parent `.gitkeep` |
-| `data/processed/` | Script output, including `phase1a_audit_summary.json` and `phase1b_england_events_summary.json` | Ignored, except `.gitkeep` |
+| `data/processed/` | Script output, including the Phase 1 summaries, the Phase 2B participation table, and the Phase 2C feature tables | Ignored, except `.gitkeep` |
 | `data/provenance/wyscout_figshare_manifest.json` | URLs, sizes, MD5 and SHA-256 | Tracked |
 | `data/data_sources.md` | Human register of the source and what is still unchecked | Tracked |
 | `docs/data_audit.md` | Findings | Tracked |
@@ -23,10 +23,11 @@ From the repository root, with the local files in place:
 py -3 src/audit_wyscout.py
 py -3 src/audit_england_events.py
 py -3 src/build_player_participation.py
+py -3 src/build_player_features.py
 py -3 -m unittest discover -s tests -v
 ```
 
-The scripts read local files. They do not download. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. `build_player_participation.py` reads England matches and that England events file, and it writes gitignored tables under `data/processed/`. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
+The scripts read local files. They do not download. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. `build_player_participation.py` and `build_player_features.py` read England matches and that England events file, and they write gitignored tables under `data/processed/`. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
 
 ## Checks the script repeats
 
