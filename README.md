@@ -1,9 +1,9 @@
 # COM7203 — Data-Driven Football Scouting
 
-**Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University  
-**Student:** Jihed  
-**Status:** Phase 2A research design drafted on 10 November 2026. England events remain the only parsed league. The approved research question is unchanged.  
-**Audit:** [docs/data_audit.md](docs/data_audit.md)  
+**Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University
+**Student:** Jihed
+**Status:** Phase 2B participation table built on 10 November 2026 and waiting for review. England events remain the only parsed league. The approved research question is unchanged. Phase 2C has not started.
+**Audit:** [docs/data_audit.md](docs/data_audit.md)
 **Working reference:** [planning/COM7203_Football_Project_Blueprint.md](planning/COM7203_Football_Project_Blueprint.md)
 
 This repository holds the planning and, later, the reproducible analysis for a historical case study. Phase 0 creates the folder layout and working documents. It does not contain match data, player statistics, figures, slides, or a journal paper.
@@ -20,7 +20,7 @@ How can event-level football data and appropriate visualisations support the ide
 
 The Figshare collection *Soccer match event dataset* (version 5) is the pilot source. The England file is the competition named **English first division** (`wyId` 364): 380 matches from 11 August 2017 to 13 May 2018 UTC. `events_England.json` has **643,150** events. Under the proposed rule — squad appearance, source role `Forward`, completed age 18–23 on 1 August 2017 — there are **39** players: 30 with at least one event and 9 bench-only players with none. Central strikers cannot be counted. Exact minutes and per-90 rates are still not justified.
 
-The research question is unchanged. A proposed narrower wording is in [planning/research_design_v1.md](planning/research_design_v1.md) and is not adopted. Details, checksums, and limits are in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
+The research question is unchanged. A proposed narrower wording is in [planning/research_design_v1.md](planning/research_design_v1.md) and is not adopted. The participation rules and their limits are in [docs/playing_time_methodology.md](docs/playing_time_methodology.md). Checksums remain in the audit note and [data/provenance/wyscout_figshare_manifest.json](data/provenance/wyscout_figshare_manifest.json).
 
 ## Working scope
 
@@ -90,11 +90,12 @@ Raw datasets and `data/processed/` are ignored by Git. The provenance manifest i
 
 ## How to continue
 
-1. Read [planning/research_design_v1.md](planning/research_design_v1.md) and accept or reject the proposed question.
-2. Confirm the official assessment brief and templates. `docs/assessment_briefs/` was still empty on 10 November 2026.
-3. Read the two papers marked as not fully available before citing them beyond the reading notes.
-4. Keep the age rule provisional until you accept it in the decisions log.
-5. Add a dated entry to [planning/ai_usage_log.md](planning/ai_usage_log.md) whenever a generative tool is used.
+1. Read [docs/participation_validation.md](docs/participation_validation.md) and accept or reject decision D029 before any feature table is built.
+2. Read [planning/research_design_v1.md](planning/research_design_v1.md) and accept or reject the proposed question.
+3. Confirm the official assessment brief and templates. `docs/assessment_briefs/` contained no files on 10 November 2026.
+4. Read the two papers marked as not fully available before citing them beyond the reading notes.
+5. Keep the age rule provisional until you accept it in the decisions log.
+6. Add a dated entry to [planning/ai_usage_log.md](planning/ai_usage_log.md) whenever a generative tool is used.
 
 The audit uses the Python standard library only. It was run with Python 3.15.0 and Python 3.10.2. No virtual environment was created.
 
@@ -102,4 +103,4 @@ The audit uses the Python standard library only. It was run with Python 3.15.0 a
 
 Submitted work must show your own reasoning and skills. Planning support from Cursor is logged. Do not treat draft sentences in this repository as text ready to submit. Do not invent player attributes, expected-goals values, fees, results, citations, or validation scores. Read each source yourself before citing it. Keep performance association separate from causation, future potential, and financial value.
 
-The data-descriptor paper was read for this audit. The PlayeRank paper named in the blueprint has not been read for a literature review. No further references are listed until they have been read.
+The data-descriptor paper and the PlayeRank paper were read for the literature notes. O'Donoghue et al. (2012) and Perin et al. (2018) were not available in full. See [literature/reading_notes.md](literature/reading_notes.md).

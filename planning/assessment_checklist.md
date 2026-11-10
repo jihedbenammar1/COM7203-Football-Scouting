@@ -2,7 +2,7 @@
 
 **Module:** COM7203, Leeds Trinity University  
 **Updated:** 10 November 2026  
-**Status:** Phase 2A research design drafted. Official briefs still missing. No assessed slides or paper.
+**Status:** Phase 2B participation table built and tested. Official briefs still missing. No assessed slides or paper. Phase 2C has not started.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -94,6 +94,15 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 - [x] Seven-slide storyboard drafted from the blueprint, not from a lecturer file in this repository.
 - [ ] Student accepts or rejects the proposed question.
 - [ ] Full texts of O'Donoghue et al. (2012) and Perin et al. (2018) read, or those claims removed.
+
+## Phase 2B participation
+
+- [x] Player-match table built from England lineups, benches, and substitutions.
+- [x] `null` substitution lists kept as unknown bench rows, not unused substitutes.
+- [x] Zero-event substitute appearances kept as on-pitch.
+- [x] Minutes played left empty. No per-90 values.
+- [x] Tests in `tests/test_player_participation.py`. Full suite passed on 10 November 2026 (29 tests).
+- [ ] Student review of D029 before Phase 2C uses the table.
 
 ## Explicitly not started
 

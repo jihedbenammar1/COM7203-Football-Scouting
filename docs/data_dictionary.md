@@ -158,6 +158,31 @@ The file is a JSON list of 643,150 objects. Every object has these keys:
 
 Tag ids used for the counts, resolved from `tags2name.csv`: `accurate` 1801, `not accurate` 1802, `assist` 301, `keyPass` 302, `Goal` 101, `red_card` 1701, `yellow_card` 1702, `second_yellow_card` 1703.
 
+## Player-match participation (Phase 2B)
+
+Built by `src/build_player_participation.py` from `matches_England.json`. One row per player in a lineup or on a bench. Event counts are added after the status is chosen. The CSV is gitignored under `data/processed/`.
+
+| Column | Meaning |
+|---|---|
+| `match_id`, `team_id`, `player_id` | Source identifiers. Together they are unique. |
+| `competition_id`, `season_id` | From the match. Observed values are 364 and 181150. |
+| `in_starting_lineup`, `on_bench`, `entered_as_substitute` | Booleans from the formation lists. |
+| `unused_substitute` | Bench, not in the lineup, not `playerIn`, and the substitution list is a real list. |
+| `participation_status` | `started`, `substitute_on`, `unused_substitute`, `unknown_bench`, or `contradictory`. |
+| `participation_certainty` | `confirmed_on_pitch`, `confirmed_unused`, or `uncertain`. |
+| `observed_entry_minute` | Substitution minute for `playerIn` only. Starters are blank. Blank is not zero. |
+| `observed_substitution_exit_minute` | Substitution minute for `playerOut` only. |
+| `observed_red_card_field` | Non-zero stored `redCards`. Not an exit minute. |
+| `minutes_played` | Always empty. |
+| `substitution_list_status` | `list`, `string_null`, `missing`, or `other`. |
+| `evidence` | Which lists named the player. |
+| `quality_flags` | Sorted flags, including `substitution_list_null`, `chained_substitution`, `on_pitch_with_zero_events`, and `missing_player_record`. |
+| `event_count` | England events for that match, team, and player. `playerId` 0 is not attached. |
+| `on_pitch_with_zero_events` | Confirmed on-pitch evidence and `event_count` 0. |
+| `in_provisional_young_forward_cohort` | Role `Forward` and completed age 18–23 on 1 August 2017. |
+
+`unknown_bench` is used when the substitution list is the string `null`. Those players are not coded as unused.
+
 ## Fields that are absent from the inspected files
 
 No inspected object contains expected goals, a market value, a transfer fee, a sub-role, a lineup position, a formation string, or a stored minutes-played value. The Goal tag is not a single goal total: in England it also sits on Save attempt and Free Kick events.

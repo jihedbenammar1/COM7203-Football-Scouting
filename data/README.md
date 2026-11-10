@@ -22,10 +22,11 @@ From the repository root, with the local files in place:
 ```text
 py -3 src/audit_wyscout.py
 py -3 src/audit_england_events.py
+py -3 src/build_player_participation.py
 py -3 -m unittest discover -s tests -v
 ```
 
-Both scripts read local files. Neither downloads. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
+The scripts read local files. They do not download. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. `build_player_participation.py` reads England matches and that England events file, and it writes gitignored tables under `data/processed/`. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
 
 ## Checks the script repeats
 

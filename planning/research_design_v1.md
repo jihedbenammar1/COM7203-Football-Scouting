@@ -4,6 +4,8 @@
 **Status:** Proposal for review. Not the assessed slides and not a result.  
 **Phase:** 2A. No new leagues, no model, no dashboard, no player ranking.
 
+Phase 2B, later the same day, added a player-match participation table. That work is recorded in `docs/participation_validation.md`. It does not change the question or the metric rules in this design.
+
 ## 1. Approved question and proposed question
 
 **Approved question, still in force (D001, D018):**
