@@ -2,7 +2,7 @@
 
 **Module:** COM7203, Leeds Trinity University  
 **Updated:** 10 November 2026  
-**Status:** Phase 2C feature tables built and tested. Official briefs still missing. No assessed slides or paper. D029 is still not accepted.
+**Status:** Phase 3A exploratory figures built and tested. Official briefs still missing. No assessed slides or paper. D014, D024, D025, and D029 are still not accepted.
 
 Items taken from the planning blueprint are marked **TO VERIFY** until they are checked against the official brief and the lecturer templates on Moodle. Tick a box only when you have done the check yourself.
 
@@ -110,7 +110,16 @@ Copied here so the proposal cannot be finished on an unseen schema. Operational 
 - [x] Confirmed zero-event appearances retained. Unknown bench rows left uncertain. Unused rows with events flagged and excluded from on-pitch season sums.
 - [x] All 39 cohort players retained. Ratios with a zero denominator left blank. No minutes and no per-90 rates.
 - [x] Tests in `tests/test_player_features.py`.
-- [ ] Student review of the feature tables before any chart or model.
+- [x] Student instruction for Phase 3A produced exploratory figures. This is not an acceptance of the feature rules.
+- [ ] Student review of the feature tables and of D029.
+
+## Phase 3A exploration
+
+- [x] Seven unused rows with events investigated and left unchanged.
+- [x] Cohort description, exposure screens, and nine figures.
+- [x] No ranking, per-90 rate, or model.
+- [x] Tests in `tests/test_exploratory_analysis.py`.
+- [ ] Student review before the figures are copied into slides.
 
 ## Explicitly not started
 

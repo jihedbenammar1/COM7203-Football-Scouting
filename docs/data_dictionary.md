@@ -43,7 +43,7 @@ Seven objects. One per competition.
 | Field | Type seen | Notes |
 |---|---|---|
 | `wyId` | integer | Player id used in lineups, benches, and substitutions. |
-| `firstName`, `lastName`, `shortName` | string | The paper says `shortName2`. The file says `shortName`. |
+| `firstName`, `lastName`, `shortName` | string | The paper says `shortName2`. The file says `shortName`. Some names are stored as literal backslash-u text. Figures decode that text for labels. The file is not edited. |
 | `middleName` | string | Empty on every row. |
 | `birthDate` | string | `YYYY-MM-DD` on every row. Range 1973-01-15 to 2002-10-15. |
 | `birthArea`, `passportArea` | object | Area object. |
@@ -202,6 +202,8 @@ Built by `src/build_player_features.py`. The match file has one row for every Ph
 | `shot_origin_missing`, `pass_end_missing` | Shots without a first point, and passes without a second point. |
 | `minutes_played` | Always empty. |
 | `quality_flags` | Includes `confirmed_appearance_with_zero_events`, `unused_row_has_events`, and `unknown_row_has_events`. |
+
+Phase 3A does not add a column. Seven `unused_substitute` rows that carry events stay unused and are quarantined from on-pitch sums. The case note is `docs/participation_event_conflicts.md`.
 
 The season file sums counts from confirmed on-pitch rows only. It adds `confirmed_on_pitch_appearances`, `zero_event_confirmed_appearances`, `unknown_participation_rows`, `unused_substitute_rows`, `team_ids`, `team_count`, and `no_on_pitch_exposure`. The cohort file is the same grain, filtered to the 39 provisional young forwards, including the nine with no on-pitch exposure.
 

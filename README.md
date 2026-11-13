@@ -2,7 +2,7 @@
 
 **Module:** COM7203, MSc Data Science and Visualisation, Leeds Trinity University
 **Student:** Jihed
-**Status:** Phase 2C feature tables built on 10 November 2026. England events remain the only parsed league. The approved research question is unchanged. Decision D029 is still Provisional: the feature build used the participation table under the phase instruction and does not record that decision as accepted.
+**Status:** Phase 3A exploratory figures built on 10 November 2026. England events remain the only parsed league. The approved research question is unchanged. D014, D024, D025, and D029 stay Provisional. The seven unused rows with events were investigated and not reclassified.
 **Audit:** [docs/data_audit.md](docs/data_audit.md)
 **Working reference:** [planning/COM7203_Football_Project_Blueprint.md](planning/COM7203_Football_Project_Blueprint.md)
 
@@ -25,6 +25,10 @@ The research question is unchanged. A proposed narrower wording is in [planning/
 ## Phase 2C result
 
 `src/build_player_features.py` builds 13,668 player-match rows from the Phase 2B appearances and the England events. Season rows sum confirmed on-pitch counts only. All 39 provisional young forwards remain in the cohort file: 30 with on-pitch exposure and 9 without. Ratios with a zero denominator are blank. Minutes and per-90 rates are not calculated. The definitions are in [docs/metrics_specification.md](docs/metrics_specification.md), and the reconciliation is in [docs/feature_validation.md](docs/feature_validation.md).
+
+## Phase 3A result
+
+`src/exploratory_analysis.py` describes the 39 provisional forwards and writes nine figures under `visuals/`. Shot totals track confirmed appearances. The accurate-pass tag ratio is blank for ten players, including nine with no confirmed appearance. Screens at 1, 5, and 15 appearances are sensitivity labels, not a sample-size rule. The 82 events on seven unused-substitute rows are written up in [docs/participation_event_conflicts.md](docs/participation_event_conflicts.md) and were not used to change anyone's status. The limits are in [docs/statistical_limitations.md](docs/statistical_limitations.md).
 
 ## Working scope
 
@@ -94,7 +98,7 @@ Raw datasets and `data/processed/` are ignored by Git. The provenance manifest i
 
 ## How to continue
 
-1. Read [docs/feature_validation.md](docs/feature_validation.md) before any chart or model. Phase 2C stops at the feature tables.
+1. Read [docs/exploratory_analysis.md](docs/exploratory_analysis.md) and [docs/participation_event_conflicts.md](docs/participation_event_conflicts.md). Phase 3A stops at the exploratory figures.
 2. Accept or reject decision D029. The feature build used the participation table under instruction and did not mark that decision accepted.
 3. Read [planning/research_design_v1.md](planning/research_design_v1.md) and accept or reject the proposed question.
 4. Confirm the official assessment brief and templates. `docs/assessment_briefs/` contained no files on 10 November 2026.
