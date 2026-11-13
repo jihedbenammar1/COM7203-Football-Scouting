@@ -25,10 +25,11 @@ py -3 src/audit_england_events.py
 py -3 src/build_player_participation.py
 py -3 src/build_player_features.py
 py -3 src/exploratory_analysis.py
+py -3 src/compare_appearance_profiles.py
 py -3 -m unittest discover -s tests -v
 ```
 
-The scripts read local files. They do not download. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. `build_player_participation.py` and `build_player_features.py` read England matches and that England events file, and they write gitignored tables under `data/processed/`. `exploratory_analysis.py` rebuilds those tables, writes nine figures under `visuals/`, and needs Matplotlib. The earlier scripts use the standard library only. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
+The scripts read local files. They do not download. `audit_england_events.py` expects `events.zip` and the already extracted `events_England.json`. It does not extract the other leagues. `build_player_participation.py` and `build_player_features.py` read England matches and that England events file, and they write gitignored tables under `data/processed/`. `exploratory_analysis.py` rebuilds those tables, writes nine figures under `visuals/`, and needs Matplotlib. `compare_appearance_profiles.py` rebuilds the same tables and writes the gitignored Phase 3B summary. The earlier scripts use the standard library only. If a raw file is missing, place the original from the URL in the manifest and do not rename it. Do not substitute a Kaggle or GitHub copy.
 
 ## Checks the script repeats
 
